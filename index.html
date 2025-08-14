@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *,
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    #trailer {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        min-width: 100%;
+        min-height: 100%;
+    }
+
+    .intro {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        padding: 8px;
+        font-size: 20px;
+        font-family: 'Impact', fantasy;
+    }
+
+    #btn {
+        margin-top: 20px;
+        border: none;
+        padding: 12px;
+        color: white;
+        background-color: black;
+        font-weight: 800;
+        width: 200px;
+        cursor: pointer;
+    }
+
+    .pause-hover {
+    position: relative;
+    z-index: 0;
+    border: none;
+    padding: 12px 20px;
+    color: white;
+    background: black; /* isi tombol tetap hitam */
+    font-weight: 800;
+    width: 200px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    
+
+}
+
+.pause-hover::before {
+    content: "";
+    position: absolute;
+    inset: 0; /* penuh tombol */
+    padding: 2px; /* ketebalan border */
+    border-radius: 8px;
+    background: transparent; /* default mati */
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    z-index: -1;
+}
+
+.pause-hover:hover {
+    transform: translateY(-10px);
+}
+
+.pause-hover:hover::before {
+    background: linear-gradient(270deg, red, orange, yellow, green, cyan, blue, violet, red);
+    background-size: 400% 400%;
+    animation: rainbow 4s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+@keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#emoji-container {
+    position: absolute;
+    pointer-events: none;
+}
+
+.emoji {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0;
+    animation: floatUp 1s ease forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-50px); opacity: 0; }
+}
+
+
+
+
+</style>
+
+<body>
+    <video autoplay muted loop id="trailer">
+        <source src="snaptik_7420182885908401441~3.mp4" type="video/mp4">
+    </video>
+    <div class="intro">
+        <center>
+            <h1><img src="1000068334-removebg-preview.png" alt="" width="150px" height="150px"></h1>
+            <p>The Wild Robot adalah animasi seru penuh petualangan tentang robot yang belajar berteman beradaptasi di alam liar, Ceritanya hangat, lucu, dan penuh pelajaran berharga</p>
+            <button id="btn" onclick="triggerBtn()">PAUSE</button>
+            <div id="emoji-container"></div>
+        </center>
+    </div>
+    <script>
+        const trailer = document.getElementById('trailer')
+        const btn = document.getElementById('btn')
+        let emojiInterval;
+
+
+        function triggerBtn() {
+            if (trailer.paused) {
+                trailer.play()
+                btn.innerHTML = "PAUSE"
+               btn.classList.add("pause-hover"); 
+            } else {
+                trailer.pause()
+                btn.innerHTML = "PLAY"
+                btn.classList.add("pause-hover");
+            }
+        }
+
+        // Efek emoji saat hover tombol (hanya di mode PAUSE)
+btn.addEventListener("mouseenter", () => {
+    emojiInterval = setInterval(() => {
+        createEmoji();
+    }, 150); // setiap 0.15 detik keluar emoji
+});
+
+btn.addEventListener("mouseleave", () => {
+    clearInterval(emojiInterval);
+});
+
+function createEmoji() {
+    const emojiList = ["🔥", "⭐", "💖", "⚡", "🌈"];
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+
+    const rect = btn.getBoundingClientRect();
+    emoji.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 80) + "px";
+    emoji.style.top = (rect.top + rect.height / 2) + "px";
+
+    document.body.appendChild(emoji);
+    setTimeout(() => emoji.remove(), 1000);
+}
+
+    </script>
+
+</body>
+
+</html>
